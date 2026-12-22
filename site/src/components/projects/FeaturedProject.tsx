@@ -50,9 +50,13 @@ export function FeaturedProject({ project, flip }: { project: Project; flip?: bo
         <div className="relative min-h-64 overflow-hidden border-b border-line bg-sand lg:min-h-full lg:border-b-0">
           <div aria-hidden className="absolute inset-4 border border-earth/15 sm:inset-6" />
           {project.image ? (
-            <Parallax className="absolute inset-0 scale-[1.08]">
-              <Image src={project.image} alt={project.imageAlt ?? `Screenshot of ${project.title}`} fill sizes="(min-width:1024px) 45vw, 100vw" className="object-cover" />
-            </Parallax>
+            // Project images are framed on the same sand colour as this panel: show the whole image,
+            // centred at its own 16:10 shape inside the panel's inner border.
+            <div className="relative flex h-full items-center p-6 sm:p-10">
+              <Parallax distance={12} className="relative aspect-[16/10] w-full">
+                <Image src={project.image} alt={project.imageAlt ?? `Screenshot of ${project.title}`} fill sizes="(min-width:1024px) 45vw, 100vw" className="object-contain" />
+              </Parallax>
+            </div>
           ) : (
             <>
               <Parallax className="absolute inset-0">

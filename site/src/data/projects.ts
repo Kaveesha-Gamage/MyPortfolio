@@ -103,6 +103,28 @@ export const featuredProjects: Project[] = [
     ],
     visual: "research",
   },
+  {
+    slug: "portfolio",
+    title: "Personal Portfolio Website",
+    kind: "Personal website (this site)",
+    summary:
+      "The site you're on: a responsive portfolio that presents my projects, experience and security work in a Stone + Terracotta editorial design.",
+    problem:
+      "Recruiters need a quick, trustworthy view of my work. Every project, skill and achievement here is checked against my repositories or CV, and unconfirmed details are never published.",
+    features: [
+      "Responsive layout from phones to large screens, with a keyboard-accessible mobile menu",
+      "Animated SDN network illustration that stays still when reduced motion is on",
+      "Contact form validated in the browser and on the server, with spam protection and rate limiting",
+      "SEO metadata, structured data, a sitemap and a print-ready CV page",
+    ],
+    tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Motion"],
+    source: "github",
+    github: "https://github.com/Kaveesha-Gamage/MyPortfolio",
+    image: "/projects/portfolio.webp",
+    imageAlt: "Home page of the portfolio: Kaveesha Gamage's name, roles and buttons beside an illustrated software-defined network.",
+    imageKind: "screenshot",
+    visual: "platform",
+  },
 ];
 
 export const otherProjects: Project[] = [

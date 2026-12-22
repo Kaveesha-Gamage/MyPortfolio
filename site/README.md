@@ -77,6 +77,7 @@ All 16 public repositories on github.com/Kaveesha-Gamage were reviewed: README, 
 
 | Repository | Decision | Why |
 | --- | --- | --- |
+| MyPortfolio | Featured | This website. |
 | CEB_APP | Not shown | Internship work (RBAC API, RAG document assistant, Expo client). Removed from the site at Kaveesha's request. |
 | POSMini | Listed | Complete offline POS with real features |
 | service-board | Listed | Complete full-stack Next.js + Express + MongoDB app |

@@ -14,3 +14,4 @@ npm-debug.log*
 
 *.png
 *.pdf
+!public/files/KVGamage-CV.pdf
