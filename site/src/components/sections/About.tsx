@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
+import { asset } from "@/lib/paths";
 
 const focus = [
   {
@@ -46,7 +47,7 @@ export function About() {
             <div aria-hidden className="absolute top-3 right-0 bottom-0 left-3 border border-terra/55 sm:top-5 sm:left-5" />
             <div className="relative aspect-[4/5] overflow-hidden bg-sand">
               <Image
-                src="/kaveesha-gamage.webp"
+                src={asset("/kaveesha-gamage.webp")}
                 alt="Kaveesha Gamage working on a laptop at an office desk."
                 fill
                 sizes="(min-width:1024px) 22rem, (min-width:640px) 22rem, 90vw"

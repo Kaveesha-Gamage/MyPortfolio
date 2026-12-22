@@ -89,3 +89,16 @@ All 16 public repositories on github.com/Kaveesha-Gamage were reviewed: README, 
 | TestProject-vueJS, test, com.deviitor, profile README | Excluded | Experiments, empty, or a third-party site |
 
 Features were only listed when present in code. For example, the To-Do app installs speech packages but never calls them, so speech isn't claimed. The internship billing app and Spring Boot auth API aren't public; their descriptions come from Kaveesha's own account. The research title and stack come from her GitHub profile README.
+
+## Deploying to GitHub Pages
+
+The site is published at **https://kaveesha-gamage.github.io/MyPortfolio/** by `.github/workflows/deploy-pages.yml` (in the repository root). Every push to `main` rebuilds and redeploys it. You can also run the workflow by hand from the **Actions** tab.
+
+One-time setup: on GitHub, open **Settings > Pages** and set **Source** to **GitHub Actions**.
+
+How the Pages build differs from `npm run build`:
+
+- It is a static export (`GITHUB_PAGES=true` in `next.config.ts`) served from the `/MyPortfolio` sub-path. Use `asset()` from `src/lib/paths.ts` for any `/public` file used in `next/image` or a plain `<a>`; `next/link` adds the sub-path by itself.
+- GitHub Pages has no server, so `src/app/api` is removed before building. The contact form then opens the visitor's email app with the message filled in, and the custom security headers in `next.config.ts` don't apply.
+
+To preview the Pages build locally, copy the project without `node_modules`, delete `src/app/api` in the copy, run `npm ci`, then run `GITHUB_PAGES=true npm run build` and serve `out/` under `/MyPortfolio/`.

@@ -6,6 +6,7 @@ import { Editable } from "@/components/ui/Editable";
 import { AwardIcon, ExternalIcon } from "@/components/ui/Icons";
 import { certifications } from "@/data/career";
 import { real, shouldRender } from "@/lib/placeholder";
+import { asset } from "@/lib/paths";
 
 /** Hidden entirely in production until at least one real certification is added. */
 export function Certifications() {
@@ -22,7 +23,7 @@ export function Certifications() {
               <Spotlight as="article" className="flex h-full flex-col rounded-[4px] border border-line bg-paper">
                 <div className="relative aspect-[16/10] overflow-hidden rounded-t-[4px] border-b border-line bg-sand">
                   {c.image ? (
-                    <Image src={c.image} alt={`Certificate: ${c.title}`} fill sizes="(min-width:1024px) 33vw, 100vw" className="object-cover" />
+                    <Image src={asset(c.image)} alt={`Certificate: ${c.title}`} fill sizes="(min-width:1024px) 33vw, 100vw" className="object-cover" />
                   ) : (
                     <div className="grid h-full place-items-center text-terra">
                       <AwardIcon size={36} />

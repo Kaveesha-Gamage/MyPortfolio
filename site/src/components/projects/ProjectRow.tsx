@@ -7,6 +7,7 @@ import type { Project } from "@/data/projects";
 import { Tag } from "@/components/ui/Button";
 import { ProjectArt } from "./ProjectArt";
 import { ProjectLinks } from "./FeaturedProject";
+import { asset } from "@/lib/paths";
 
 /** Compact, expandable row for secondary projects. */
 export function ProjectRow({ project }: { project: Project }) {
@@ -26,7 +27,7 @@ export function ProjectRow({ project }: { project: Project }) {
         >
           <span className="relative aspect-square overflow-hidden rounded-[2px] border border-line bg-sand transition-colors duration-300 group-hover:border-terra/60">
             {project.image ? (
-              <Image src={project.image} alt="" fill sizes="72px" className="object-cover" />
+              <Image src={asset(project.image)} alt="" fill sizes="72px" className="object-cover" />
             ) : (
               <ProjectArt visual={project.visual} className="absolute inset-0 h-full w-full" />
             )}
@@ -64,7 +65,7 @@ export function ProjectRow({ project }: { project: Project }) {
                 <figure className="md:col-span-2">
                   <div className="relative aspect-[16/10] overflow-hidden rounded-[2px] border border-line bg-sand">
                     <Image
-                      src={project.image}
+                      src={asset(project.image)}
                       alt={project.imageAlt ?? `Screenshot of ${project.title}`}
                       fill
                       sizes="(min-width:1280px) 60rem, (min-width:640px) 80vw, 100vw"

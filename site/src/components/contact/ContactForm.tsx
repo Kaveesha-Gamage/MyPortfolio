@@ -6,6 +6,7 @@ import { limits, validateContact, validateField, type ContactErrors, type Contac
 import { site } from "@/config/site";
 import { real } from "@/lib/placeholder";
 import { CheckIcon } from "@/components/ui/Icons";
+import { asset, isStaticSite } from "@/lib/paths";
 
 type Status = "idle" | "sending" | "sent" | "error";
 const empty: ContactInput = { name: "", email: "", subject: "", message: "" };
@@ -53,11 +54,22 @@ export function ContactForm() {
       return;
     }
 
+    // The static GitHub Pages build has no server, so hand the message to the visitor's email app.
+    if (isStaticSite) {
+      if (openMailApp()) {
+        setNotice("Your email app should open with the message filled in. Send it from there.");
+      } else {
+        setStatus("error");
+        setNotice("Messages can't be sent from this form yet. Contact me on LinkedIn instead.");
+      }
+      return;
+    }
+
     setStatus("sending");
     setNotice("");
     const honeypot = (formRef.current?.elements.namedItem("company") as HTMLInputElement | null)?.value ?? "";
     try {
-      const res = await fetch("/api/contact", {
+      const res = await fetch(asset("/api/contact"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...values, company: honeypot }),

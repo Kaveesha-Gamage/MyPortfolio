@@ -6,6 +6,7 @@ import { site } from "@/config/site";
 import { ButtonLink } from "@/components/ui/Button";
 import { DownloadIcon, GitHubIcon, LinkedInIcon } from "@/components/ui/Icons";
 import { NetworkVisual } from "@/components/hero/NetworkVisual";
+import { asset } from "@/lib/paths";
 
 export function Hero() {
   const reduce = useReducedMotion();
@@ -15,7 +16,7 @@ export function Hero() {
     animate: { opacity: 1, y: 0 },
     transition: { duration: reduce ? 0.2 : 0.8, delay: reduce ? 0 : 0.1 + i * 0.09, ease },
   });
-  const cvHref = site.cvFile ?? "/cv";
+  const cvHref = site.cvFile ? asset(site.cvFile) : "/cv";
   const [firstName, ...rest] = site.name.split(" ");
   const lastName = rest.join(" ");
 

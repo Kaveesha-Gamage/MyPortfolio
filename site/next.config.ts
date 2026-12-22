@@ -18,11 +18,30 @@ const securityHeaders = [
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
 ];
 
+// GitHub Pages build (set GITHUB_PAGES=true, as the deploy workflow does): a static export served
+// from https://kaveesha-gamage.github.io/MyPortfolio/. Pages has no server, so there are no custom
+// headers, no image optimisation and no /api routes (the workflow removes src/app/api before building).
+const githubPages = process.env.GITHUB_PAGES === "true";
+const basePath = githubPages ? "/MyPortfolio" : "";
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+  env: {
+    NEXT_PUBLIC_BASE_PATH: basePath,
+    NEXT_PUBLIC_STATIC_SITE: String(githubPages),
   },
+  ...(githubPages
+    ? {
+        output: "export" as const,
+        basePath,
+        trailingSlash: true,
+        images: { unoptimized: true },
+      }
+    : {
+        async headers() {
+          return [{ source: "/:path*", headers: securityHeaders }];
+        },
+      }),
 };
 
 export default nextConfig;

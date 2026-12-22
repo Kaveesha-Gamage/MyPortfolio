@@ -7,6 +7,7 @@ import { ExternalIcon, GitHubIcon, LockIcon } from "@/components/ui/Icons";
 import { isDev, isPlaceholder } from "@/lib/placeholder";
 import { ProjectArt } from "./ProjectArt";
 import { Parallax } from "@/components/ui/Parallax";
+import { asset } from "@/lib/paths";
 
 export function ProjectLinks({ project }: { project: Project }) {
   return (
@@ -54,7 +55,7 @@ export function FeaturedProject({ project, flip }: { project: Project; flip?: bo
             // centred at its own 16:10 shape inside the panel's inner border.
             <div className="relative flex h-full items-center p-6 sm:p-10">
               <Parallax distance={12} className="relative aspect-[16/10] w-full">
-                <Image src={project.image} alt={project.imageAlt ?? `Screenshot of ${project.title}`} fill sizes="(min-width:1024px) 45vw, 100vw" className="object-contain" />
+                <Image src={asset(project.image)} alt={project.imageAlt ?? `Screenshot of ${project.title}`} fill sizes="(min-width:1024px) 45vw, 100vw" className="object-contain" />
               </Parallax>
             </div>
           ) : (
