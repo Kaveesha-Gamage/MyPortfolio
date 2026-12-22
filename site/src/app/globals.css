@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+/*
+ * Stone + Terracotta
+ * Only five base colours are used. Everything else is an opacity or mix of them.
+ *   paper     #EAE5DC  primary background
+ *   sand      #D4C9BB  secondary surface
+ *   terra     #9D604B  accent (large text, markers, borders, fills; never small body text: 4.0:1)
+ *   earth     #543D35  dark accent / secondary text (8.0:1 on paper)
+ *   charcoal  #272421  primary text (12.3:1 on paper)
+ */
+@theme static {
+  --color-paper: #eae5dc;
+  --color-sand: #d4c9bb;
+  --color-terra: #9d604b;
+  --color-earth: #543d35;
+  --color-charcoal: #272421;
+
+  /* Semantic aliases used by components */
+  --color-surface: #d4c9bb;
+  --color-raised: color-mix(in srgb, #d4c9bb 55%, #eae5dc);
+  --color-line: color-mix(in srgb, #543d35 20%, transparent);
+  --color-line-strong: color-mix(in srgb, #543d35 42%, transparent);
+  --color-muted: #543d35;
+  --color-subtle: color-mix(in srgb, #543d35 90%, #eae5dc); /* 6.2:1 on paper, 4.75:1 on sand */
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-playfair), ui-serif, Georgia, serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", monospace;
+
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-paper text-charcoal font-sans antialiased;
+    font-feature-settings: "kern", "cv11";
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--color-terra) 28%, transparent);
+    color: var(--color-charcoal);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-terra);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Small editorial labels. Earth brown so they stay readable at small sizes. */
+  .label {
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-earth);
+  }
+
+  /* Serif titles inside cards and timelines. */
+  .title-serif {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+  }
+
+  /* Kept for the hero name; now a plain charcoal fill. */
+  .text-signal {
+    color: var(--color-charcoal);
+  }
+
+  /* Former glass treatment: now a solid stone panel with a hairline border. */
+  .glass {
+    background: color-mix(in srgb, var(--color-paper) 94%, transparent);
+    border: 1px solid var(--color-line);
+  }
+
+  /* Project and certificate cards: a terracotta hairline that follows the pointer, plus a quiet lift. */
+  .spotlight {
+    position: relative;
+    isolation: isolate;
+    transition:
+      transform 450ms var(--ease-out-quint),
+      box-shadow 450ms var(--ease-out-quint);
+  }
+  .spotlight::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: radial-gradient(
+      380px circle at var(--mx, 50%) var(--my, 50%),
+      color-mix(in srgb, var(--color-terra) 85%, transparent),
+      color-mix(in srgb, var(--color-terra) 25%, transparent) 45%,
+      transparent 72%
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 300ms var(--ease-out-quint);
+    pointer-events: none;
+    z-index: 1;
+  }
+  .spotlight:hover,
+  .spotlight:focus-within {
+    transform: translateY(-3px);
+    box-shadow: 0 24px 48px -28px color-mix(in srgb, var(--color-charcoal) 45%, transparent);
+  }
+  .spotlight:hover::before,
+  .spotlight:focus-within::before {
+    opacity: 1;
+  }
+
+  /* Dev-only highlighting for [placeholder] content. */
+  .placeholder-mark {
+    color: var(--color-earth);
+    background: color-mix(in srgb, var(--color-terra) 12%, transparent);
+    outline: 1px dashed var(--color-terra);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  .grid-backdrop {
+    background-image:
+      linear-gradient(to right, color-mix(in srgb, var(--color-earth) 7%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--color-earth) 7%, transparent) 1px, transparent 1px);
+    background-size: 96px 96px;
+    mask-image: radial-gradient(ellipse 75% 60% at 50% 25%, #000 25%, transparent 80%);
+  }
+
+  /* Subtle paper grain so the stone doesn't read as a flat fill. */
+  .grain {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.33 0 0 0 0 0.24 0 0 0 0 0.21 0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    opacity: 0.18;
+    mix-blend-mode: multiply;
+  }
+}
+
+@keyframes drift {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(1.5%, -2%, 0) rotate(4deg); }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+
+@media print {
+  @page { margin: 14mm; }
+  .no-print { display: none !important; }
+  body { background: #fff !important; color: #272421 !important; }
+}
